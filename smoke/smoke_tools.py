@@ -42,21 +42,14 @@ class CheckResult:
 # Workbooks to smoke-test. Update these paths if files move.
 CANDIDATE_WORKBOOKS = [
     # (label, path) — first existing match wins per label
-    ("phoenix_v7", [
-        r"C:\Users\chris\Downloads\Phoenix v7 Interactive Model.xlsx",
-        r"C:\Users\chris\Downloads\Phoenix v7 Interactive Model - Apr-23-2026.xlsx",
-        r"C:\Users\chris\OneDrive\Desktop\Claude\Phoenix v7 Interactive Model.xlsx",
+    ("model_a", [
+        "/workspace/workbooks/model-a.xlsx",
     ]),
-    ("cashflow_v22b", [
-        r"C:\Users\chris\Downloads\Board Financials (Cashflow) May 2026.xlsx",
-        r"C:\Users\chris\Downloads\Board Financials Cashflow May 2026.xlsx",
-        r"C:\Users\chris\Downloads\Cashflow v22b.xlsx",
-        r"C:\Users\chris\OneDrive\Desktop\Claude\Board Financials (Cashflow) May 2026.xlsx",
+    ("cashflow_model", [
+        "/workspace/workbooks/cashflow-model.xlsx",
     ]),
-    ("avidx_final", [
-        r"C:\Users\chris\Downloads\AvidX Diligence Response - Project Franklin - April 24 FINAL.xlsx",
-        r"C:\Users\chris\Downloads\AvidX Diligence Response.xlsx",
-        r"C:\Users\chris\OneDrive\Desktop\Claude\AvidX Diligence Response - Project Franklin - April 24 FINAL.xlsx",
+    ("diligence_workbook", [
+        "/workspace/workbooks/diligence-response.xlsx",
     ]),
 ]
 
@@ -365,8 +358,8 @@ def write_report(results: list[CheckResult], workbook_paths: dict[str, str | Non
         lines.append(
             "**PROCEED with Phase 1.1.** All blocking checks pass. The Excel "
             "runner design (formula_hash + cached_values + calcPr inspection) "
-            "is verified against your real Phoenix v7 / cashflow v22b / AvidX "
-            "workbooks. LibreOffice recompute will run in CI on the Docker image."
+            "is verified against your sample financial workbooks. "
+            "LibreOffice recompute will run in CI on the Docker image."
         )
     else:
         lines.append(
@@ -383,7 +376,7 @@ def main() -> int:
     results.append(check_python_packages())
     if not results[-1].passed:
         # Can't run Excel checks without openpyxl — bail.
-        out = Path(r"C:\Users\chris\OneDrive\Desktop\Claude\audits\2026-05-22-qa-engine\tool-smoke.md")
+        out = Path("/workspace/audits/qa-engine/tool-smoke.md")
         write_report(results, {}, out)
         print(f"BLOCKING: openpyxl unavailable. Report: {out}")
         return 1
@@ -405,7 +398,7 @@ def main() -> int:
     results.append(check_libreoffice_available())
     results.append(check_yq_syntax())
 
-    out_path = Path(r"C:\Users\chris\OneDrive\Desktop\Claude\audits\2026-05-22-qa-engine\tool-smoke.md")
+    out_path = Path("/workspace/audits/qa-engine/tool-smoke.md")
     write_report(results, workbook_paths, out_path)
 
     blocking_fail = sum(1 for r in results if r.blocking and not r.passed)

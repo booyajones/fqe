@@ -139,7 +139,7 @@ example:
   bypass_example_if_present:
     requester: "chris-wyatt"
     requester_source: "github_events_api_v3"  # never "receipt"
-    events_url: "https://api.github.com/repos/booyajones/finexio-portal-pro/issues/123/events"
+    events_url: "https://api.github.com/repos/acme/web-portal/issues/123/events"
     requester_event_id: 987654321
     allowlist_version: "sha256:abc123..."
     timestamp: "2026-05-22T23:34:00Z"

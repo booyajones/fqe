@@ -184,8 +184,8 @@ Exit: 0=PASS  2=FAIL  3=FLAG  4=INFRA  1=error
 
 ## See also
 
-- [PLAN-v6.md](C:\Users\chris\OneDrive\Desktop\Claude\audits\2026-05-22-qa-engine\PLAN-v6.md): canonical design + the three invariants
-- [qa-pro skill](C:\Users\chris\.claude\skills\qa-pro\) v1.1.0: predecessor web-only gate; fqe orchestrates it as the web runner
-- [qa-gate](C:\Users\chris\.claude\skills\finexio-skills\qa-gate\): Stop-hook enforcement that fqe receipts satisfy
+- [PLAN-v6.md](/workspace/audits/qa-engine/PLAN-v6.md): canonical design + the three invariants
+- [qa-pro skill](/workspace/skills/qa-pro/) v1.1.0: predecessor web-only gate; fqe orchestrates it as the web runner
+- [qa-gate](/workspace/skills/acme/agent-skills/qa-gate/): Stop-hook enforcement that fqe receipts satisfy
 - Gauntlet runs: `~/Downloads/gauntlet_runs/gauntlet_125a6e.md` (final SHIP)
 - Smoke-test repo: https://github.com/booyajones/fqe-smoke-test

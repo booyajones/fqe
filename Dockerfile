@@ -127,7 +127,7 @@ RUN cd /opt/fqe/cli && node --test test/verdict.test.js test/wilson.test.js \
 
 LABEL org.opencontainers.image.title="Finexio Quality Engine"
 LABEL org.opencontainers.image.description="Deterministic CI gate for Finexio repos"
-LABEL org.opencontainers.image.source="https://github.com/booyajones/finexio-skills"
+LABEL org.opencontainers.image.source="https://github.com/acme/agent-skills"
 LABEL org.opencontainers.image.licenses="MIT"
 LABEL org.opencontainers.image.version="0.1.0"
 
